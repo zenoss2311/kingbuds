@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PANEL FREE FIRE King Invictus V1.0 New Release</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #07070e;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .panel {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(16, 16, 30, 0.92);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-radius: 44px;
+      padding: 26px 22px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 0 50px 90px rgba(0, 0, 0, 0.95), inset 0 0 0 1px rgba(255, 100, 0, 0.06);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(255, 80, 0, 0.07), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: glowOrb 8s ease-in-out infinite alternate;
+    }
+
+    .panel::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200, 0, 255, 0.04), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: glowOrb2 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-30px, 30px) scale(1.2); }
+    }
+
+    @keyframes glowOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -40px) scale(1.3); }
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #ff6a00, #ee2a00);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(255, 60, 0, 0.3);
+      animation: pulseLogo 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { box-shadow: 0 8px 28px rgba(255, 60, 0, 0.3); }
+      50% { box-shadow: 0 8px 40px rgba(255, 60, 0, 0.6); transform: scale(1.02); }
+    }
+
+    .logo-text h1 {
+      font-size: 21px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff8c00, #ff4500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span {
+      font-size: 10px;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-top: -2px;
+    }
+
+    .status-badge {
+      background: rgba(0, 255, 150, 0.06);
+      border: 1px solid rgba(0, 255, 150, 0.1);
+      border-radius: 40px;
+      padding: 4px 14px 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #4f4;
+      animation: statusPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { border-color: rgba(0, 255, 150, 0.1); }
+      50% { border-color: rgba(0, 255, 150, 0.4); }
+    }
+
+    .status-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4f4;
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.6); }
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 16px;
+      padding: 4px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      border-radius: 14px;
+      transition: 0.3s;
+      cursor: default;
+      letter-spacing: 0.3px;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #ff6a00, #ee3a00);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(255, 60, 0, 0.2);
+      animation: tabActive 0.5s ease-out;
+    }
+
+    @keyframes tabActive {
+      0% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+
+    .tab i {
+      margin-right: 6px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 18px;
+      padding: 14px 6px 12px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: 0.3s;
+      cursor: default;
+      position: relative;
+      animation: itemFade 0.6s ease-out backwards;
+    }
+
+    .menu-item:nth-child(1) { animation-delay: 0.05s; }
+    .menu-item:nth-child(2) { animation-delay: 0.10s; }
+    .menu-item:nth-child(3) { animation-delay: 0.15s; }
+    .menu-item:nth-child(4) { animation-delay: 0.20s; }
+    .menu-item:nth-child(5) { animation-delay: 0.25s; }
+    .menu-item:nth-child(6) { animation-delay: 0.30s; }
+    .menu-item:nth-child(7) { animation-delay: 0.35s; }
+    .menu-item:nth-child(8) { animation-delay: 0.40s; }
+    .menu-item:nth-child(9) { animation-delay: 0.45s; }
+    .menu-item:nth-child(10) { animation-delay: 0.50s; }
+    .menu-item:nth-child(11) { animation-delay: 0.55s; }
+    .menu-item:nth-child(12) { animation-delay: 0.60s; }
+    .menu-item:nth-child(13) { animation-delay: 0.65s; }
+    .menu-item:nth-child(14) { animation-delay: 0.70s; }
+    .menu-item:nth-child(15) { animation-delay: 0.75s; }
+    .menu-item:nth-child(16) { animation-delay: 0.80s; }
+    .menu-item:nth-child(17) { animation-delay: 0.85s; }
+    .menu-item:nth-child(18) { animation-delay: 0.90s; }
+    .menu-item:nth-child(19) { animation-delay: 0.95s; }
+    .menu-item:nth-child(20) { animation-delay: 1.00s; }
+    .menu-item:nth-child(21) { animation-delay: 1.05s; }
+    .menu-item:nth-child(22) { animation-delay: 1.10s; }
+    .menu-item:nth-child(23) { animation-delay: 1.15s; }
+    .menu-item:nth-child(24) { animation-delay: 1.20s; }
+
+    @keyframes itemFade {
+      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .menu-item:hover {
+      background: rgba(255, 100, 0, 0.05);
+      border-color: rgba(255, 100, 0, 0.12);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(255, 60, 0, 0.05);
+    }
+
+    .menu-item .icon {
+      font-size: 22px;
+      color: #ff7b00;
+      display: block;
+      margin-bottom: 4px;
+      transition: 0.3s;
+    }
+
+    .menu-item:hover .icon {
+      transform: scale(1.1);
+      color: #ffa500;
+    }
+
+    .menu-item .name {
+      font-size: 12px;
+      font-weight: 500;
+      color: #ddd;
+      display: block;
+    }
+
+    .menu-item .desc {
+      font-size: 9px;
+      color: #555;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .menu-item .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: linear-gradient(135deg, #ff4500, #ff6a00);
+      font-size: 7px;
+      font-weight: 700;
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 12px rgba(255, 60, 0, 0.25);
+      animation: badgeGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes badgeGlow {
+      0% { box-shadow: 0 4px 12px rgba(255, 60, 0, 0.25); }
+      100% { box-shadow: 0 4px 20px rgba(255, 60, 0, 0.5); }
+    }
+
+    .badge.gold {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #1a1a1a;
+    }
+
+    .badge.purple {
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+    }
+
+    .toggle-section {
+      margin: 14px 0 10px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 0.8s ease-out 1.2s backwards;
+    }
+
+    .toggle-section .label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #ccc;
+    }
+
+    .toggle-section .label i {
+      color: #ff7b00;
+      margin-right: 8px;
+      animation: spinIcon 4s linear infinite;
+    }
+
+    @keyframes spinIcon {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: #2a2a3a;
+      border-radius: 30px;
+      position: relative;
+      cursor: default;
+      transition: 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .toggle.active {
+      background: linear-gradient(135deg, #ff6a00, #ee3a00);
+      animation: toggleActive 0.4s ease-out;
+    }
+
+    @keyframes toggleActive {
+      0% { transform: scale(0.9); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toggle.active::after {
+      left: 22px;
+    }
+
+    .dev-section {
+      margin: 14px 0 10px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 100, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      transition: 0.3s;
+      animation: fadeInUp 0.8s ease-out 1.4s backwards;
+    }
+
+    .dev-section:hover {
+      background: rgba(255, 100, 0, 0.04);
+      border-color: rgba(255, 100, 0, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255, 60, 0, 0.05);
+    }
+
+    .dev-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dev-info .dev-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #1e90ff, #0066cc);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .dev-info .dev-text {
+      font-size: 13px;
+      color: #ccc;
+    }
+
+    .dev-info .dev-text strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .dev-info .dev-text small {
+      display: block;
+      font-size: 10px;
+      color: #666;
+    }
+
+    .dev-btn {
+      background: linear-gradient(135deg, #1e90ff, #0066cc);
+      border: none;
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+      box-shadow: 0 4px 16px rgba(30, 144, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    .dev-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 24px rgba(30, 144, 255, 0.3);
+    }
+
+    .dev-btn i {
+      font-size: 14px;
+    }
+
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 0.8s ease-out 1.6s backwards;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6a00, #ee3a00);
+      border: none;
+      border-radius: 18px;
+      padding: 14px 0;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: default;
+      box-shadow: 0 8px 28px rgba(255, 60, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 36px rgba(255, 60, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      padding: 14px 0;
+      font-weight: 600;
+      font-size: 13px;
+      color: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: default;
+      transition: 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #ccc;
+    }
+
+    .footer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #333;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      padding-top: 16px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 0.8s ease-out 1.8s backwards;
+    }
+
+    .footer a {
+      color: #555;
+      text-decoration: none;
+      margin-left: 14px;
+      transition: 0.3s;
+    }
+
+    .footer a:hover {
+      color: #ff7b00;
+    }
+
+    @media (max-width: 450px) {
+      .panel { padding: 18px 14px 22px; border-radius: 32px; }
+      .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .menu-item { padding: 12px 4px 10px; }
+      .menu-item .icon { font-size: 18px; }
+      .menu-item .name { font-size: 10px; }
+      .bottom-actions { grid-template-columns: 1fr; }
+      .dev-section { flex-direction: column; gap: 12px; align-items: stretch; text-align: center; }
+      .dev-btn { justify-content: center; }
+    }
+
+    @media (max-width: 370px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="panel">
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon">FF</div>
+    <div class="logo-text">
+      <h1>KingInvictus V1.0</h1>
+      <span>premium · v6.0</span>
+    </div>
+  </div>
+  <div class="status-badge">
+    <span class="dot"></span> LIVE
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active"><i class="fas fa-bolt"></i> MAIN</div>
+  <div class="tab"><i class="fas fa-shield-alt"></i> SAFE</div>
+  <div class="tab"><i class="fas fa-cog"></i> EXTRA</div>
+</div>
+
+<div class="menu-grid">
+  <div class="menu-item"><span class="icon"><i class="fas fa-crosshairs"></i></span><span class="name">Aimbot</span><span class="desc">auto lock</span><span class="badge">pro</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-eye"></i></span><span class="name">Wallhack</span><span class="desc">see thru</span><span class="badge">pro</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-bolt"></i></span><span class="name">Speed</span><span class="desc">2x / 5x</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-crosshairs"></i></span><span class="name">No Recoil</span><span class="desc">zero spray</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-user-secret"></i></span><span class="name">ESP</span><span class="desc">player info</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-shield-alt"></i></span><span class="name">Anti Ban</span><span class="desc">bypass</span><span class="badge gold">ultra</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-gamepad"></i></span><span class="name">Unlock All</span><span class="desc">skin + emote</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-skull"></i></span><span class="name">One Tap</span><span class="desc">instant hs</span><span class="badge">pro</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-map-marked-alt"></i></span><span class="name">Magic Bullet</span><span class="desc">always hit</span><span class="badge">pro</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-ghost"></i></span><span class="name">Invisible</span><span class="desc">no render</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-dragon"></i></span><span class="name">Fly Hack</span><span class="desc">sky walk</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-sync-alt"></i></span><span class="name">Inject</span><span class="desc">load all</span><span class="badge">pro</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-tachometer-alt"></i></span><span class="name">Fast Reload</span><span class="desc">instant reload</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-binoculars"></i></span><span class="name">Zoom Hack</span><span class="desc">max zoom</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-heartbeat"></i></span><span class="name">Auto Heal</span><span class="desc">instant hp</span><span class="badge">pro</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-eye-dropper"></i></span><span class="name">Auto Aim</span><span class="desc">lock target</span><span class="badge">pro</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-running"></i></span><span class="name">No Fall</span><span class="desc">no damage</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-car"></i></span><span class="name">Car Fly</span><span class="desc">vehicle fly</span><span class="badge gold">ultra</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-water"></i></span><span class="name">Water Walk</span><span class="desc">walk on water</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-rocket"></i></span><span class="name">Super Jump</span><span class="desc">high jump</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-low-vision"></i></span><span class="name">Night Mode</span><span class="desc">clear vision</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-bullseye"></i></span><span class="name">Smooth Aim</span><span class="desc">perfect aim</span><span class="badge purple">elite</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-satellite"></i></span><span class="name">Radar Hack</span><span class="desc">full map</span><span class="badge">pro</span></div>
+  <div class="menu-item"><span class="icon"><i class="fas fa-crown"></i></span><span class="name">VIP Mode</span><span class="desc">all feature</span><span class="badge gold">vip</span></div>
+</div>
+
+<div class="toggle-section">
+  <div class="label"><i class="fas fa-rocket"></i> Master Switch</div>
+  <div class="toggle active"></div>
+</div>
+
+<div class="dev-section">
+  <div class="dev-info">
+    <div class="dev-icon"><i class="fab fa-telegram-plane"></i></div>
+    <div class="dev-text">
+      <strong>@paveaIIdurov</strong>
+      <small>Developer • Free Fire Panel</small>
+    </div>
+  </div>
+  <div class="dev-btn">
+    <i class="fab fa-telegram-plane"></i> CONTACT
+  </div>
+</div>
+
+    <div class="bottom-actions">
+      <div class="btn-primary"><i class="fas fa-play"></i> START</div>
+      <div class="btn-secondary"><i class="fas fa-sliders-h"></i> SETTINGS</div>
+    </div>
+
+    <div class="footer">
+      <span style="color:#444;">v6.0.1</span>
+      <div>
+        <a href="#">disclaimer</a>
+        <a href="#">support</a>
+        <a href="#"><i class="fas fa-shield" style="color:#ff7b00;"></i></a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
